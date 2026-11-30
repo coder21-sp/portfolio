@@ -54,43 +54,7 @@ document.addEventListener("keydown", (event) => {
 });
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
-const typedText = document.querySelector(".typed-text");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-if (typedText) {
-  const words = typedText.dataset.words
-    ? JSON.parse(typedText.dataset.words)
-    : ["React.js", "Node.js", "MongoDB", "Python"];
-  let word = 0;
-  let removing = true;
-  let timer;
-  function tick() {
-    const target = words[word];
-    const length = typedText.textContent.length;
-    typedText.textContent = target.slice(0, removing ? length - 1 : length + 1);
-    let delay = removing ? 55 : 110;
-    if (!typedText.textContent) {
-      removing = false;
-      word = (word + 1) % words.length;
-      delay = 250;
-    } else if (typedText.textContent === target && !removing) {
-      removing = true;
-      delay = 1800;
-    }
-    timer = window.setTimeout(tick, delay);
-  }
-  function syncAnimation() {
-    clearTimeout(timer);
-    if (reducedMotion.matches) typedText.textContent = words[0];
-    else {
-      word = 0;
-      removing = true;
-      typedText.textContent = words[0];
-      timer = window.setTimeout(tick, 1800);
-    }
-  }
-  reducedMotion.addEventListener("change", syncAnimation);
-  syncAnimation();
-}
 
 const contactForm = document.getElementById("contactForm");
 if (contactForm) {

@@ -20,7 +20,7 @@ Browser smoke checks cover all three pages at 360, 390, 768, and 1440 pixels in 
 
 ## Visual identity
 
-The custom SP monogram is drawn with SVG paths and reused in navigation and footer. `assets/sp-monogram.svg` is the standalone artwork; `assets/favicon.svg` uses the same paths on a charcoal background for small browser-tab sizes. Both themes use neutral surfaces with a sage accent and flat 1px card borders.
+The custom SP monogram is drawn with SVG paths and reused in navigation and footer. `assets/sp-monogram.svg` is the standalone artwork; `assets/favicon.svg` uses the same paths on a rust background for small browser-tab sizes. The portfolio pairs paper tones and rust-colored type with a photograph of the steel melting shop at Rourkela. [Sidharthkochar’s original photograph](https://commons.wikimedia.org/wiki/File:SMS_RSP_ROURKELA.JPG) was resized and converted to WebP. The photograph is licensed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The self-hosted Instrument Serif italic font includes its OFL license in `assets/fonts/`.
 
 ## Search Console and indexing
 

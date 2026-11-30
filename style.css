@@ -1,11 +1,11 @@
 :root {
-  --bg: #f7f6f2;
+  --bg: #f9f4e9;
   --surface: #fff;
-  --text: #272824;
-  --muted: #646660;
-  --line: #d8d9d1;
-  --accent: #52644c;
-  --soft: #eeeee7;
+  --text: #231e1e;
+  --muted: #655b53;
+  --line: #cdc2b4;
+  --accent: #a43822;
+  --soft: #f1e8d8;
   --shadow: 0 2px 5px #20221f06;
   color-scheme: light;
 }
@@ -26,13 +26,13 @@ body {
     sans-serif;
 }
 body.dark-theme {
-  --bg: #191b19;
-  --surface: #20231f;
-  --text: #eeeee7;
-  --muted: #a9ada3;
-  --line: #393d35;
-  --accent: #bac7ac;
-  --soft: #242822;
+  --bg: #201c1c;
+  --surface: #2b2524;
+  --text: #f1e8d8;
+  --muted: #c4b6ab;
+  --line: #51443e;
+  --accent: #ff9d82;
+  --soft: #302826;
   --shadow: 0 2px 5px #0001;
   color-scheme: dark;
 }
@@ -1722,4 +1722,117 @@ footer .brand-name {
   .focus-stack-label .typed-text::after {
     display: none;
   }
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("assets/fonts/instrument-serif-italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+.serif, .introduction h1 em, .print-caption span:first-child {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+}
+.brand-mark, .serif { color: var(--accent); }
+.navbar { height: 72px; }
+.introduction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .94fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3rem, 7vw, 6.8rem);
+}
+.introduction .eyebrow, .work-stack {
+  text-transform: uppercase;
+  font: 600 .70rem/1.65 ui-monospace, Consolas, monospace;
+  letter-spacing: .08em;
+}
+.introduction .eyebrow { margin-bottom: 1.45rem; }
+.introduction h1 {
+  font-size: clamp(4.1rem, 7.6vw, 7.3rem);
+  font-weight: 570;
+  letter-spacing: -.075em;
+  line-height: .88;
+}
+.introduction h1 em {
+  display: inline-block;
+  font-size: 1.19em;
+  line-height: 1;
+  letter-spacing: -.045em;
+  color: var(--accent);
+}
+.intro-text {
+  max-width: 49ch;
+  font-size: clamp(1rem, 1.35vw, 1.13rem);
+  margin: 1.35rem 0 1.7rem;
+  color: var(--text);
+  line-height: 1.6;
+}
+.intro-actions, .work-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.4rem;
+}
+.underlined, .work-links a {
+  font-size: .88rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .32em;
+  text-decoration-color: var(--muted);
+}
+.plant-photo { margin: 0; min-width: 0; }
+.photo-print {
+  position: relative;
+  transform: rotate(2deg);
+  background: #fffaf0;
+  color: #31251e;
+  padding: 11px 11px 0;
+  border: 1px solid #cbbca9;
+  box-shadow: 4px 8px 0 var(--soft), 5px 9px 0 var(--line);
+}
+.photo-print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.48;
+  object-fit: cover;
+}
+.print-caption, .work-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.print-caption { padding: .55rem .2rem .7rem; }
+.print-caption span:first-child { font-size: clamp(1.25rem, 2.6vw, 2rem); font-style: italic; line-height: 1; }
+.print-caption span:last-child { font: .64rem/1.4 ui-monospace, monospace; text-transform: uppercase; }
+.plant-photo figcaption { font: .68rem/1.55 ui-monospace, monospace; margin: 1.5rem .35rem 0; color: var(--muted); }
+.plant-photo figcaption a { text-decoration: underline; text-underline-offset: .18em; }
+.work-index { border-top: 2px solid var(--text); padding-block: 2.7rem 4rem; }
+.work-head { margin-bottom: 1.9rem; }
+.work-head h2 { font-size: clamp(2.75rem, 4vw, 4rem); }
+.work-entry {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: 3rem;
+  padding: 1.75rem .15rem 1.85rem;
+}
+.work-stack { margin: 0 0 .4rem; color: var(--accent); }
+.work-entry h3 { font-size: clamp(1.45rem, 2.8vw, 2.2rem); font-weight: 550; }
+.work-entry p:not(.work-stack) { margin: 0 0 .6rem; max-width: 65ch; }
+.work-links { margin-top: .75rem; }
+.study-notes { border-block: 1px solid var(--line); padding-block: 1rem; margin: 1.75rem 0; }
+.study-notes summary { cursor: pointer; font-weight: 600; }
+.study-notes p { max-width: 72ch; margin: .75rem 0 0; }
+@media (max-width: 760px) {
+  .navbar { height: 64px; }
+  .introduction { grid-template-columns: 1fr; padding-block: 2.7rem; gap: 2.2rem; }
+  .plant-photo { width: min(92%, 440px); margin-inline: auto; }
+  .work-entry { grid-template-columns: 1fr; gap: .9rem; padding-block: 1.5rem; }
+  .work-head { flex-wrap: wrap; }
+  .work-index { padding-top: 2rem; }
 }
