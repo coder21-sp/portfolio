@@ -797,3 +797,18 @@ form button {
   #work { grid-template-columns: 1fr; }
   #work .project:first-of-type { display: flex; grid-column: auto; }
 }
+
+/* Give touch users room to tap text actions without changing desktop spacing. */
+@media (pointer: coarse) {
+  .text-link,
+  .motion-toggle {
+    min-height: 44px;
+  }
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+  }
+  .motion-toggle {
+    padding-block: .65rem;
+  }
+}
