@@ -15,7 +15,7 @@ Subham completed C&IT vocational training at Rourkela Steel Plant in June–July
 
 ## Links
 
-- Portfolio: https://subhampanigrahi.work.gd/
+- Portfolio: https://subhampanigrahi.is-a.dev/
 - GitHub: https://github.com/coder21-sp
 - LinkedIn: https://www.linkedin.com/in/subham-panigrahi28/
-- Contact: https://subhampanigrahi.work.gd/contact.html
+- Contact: https://subhampanigrahi.is-a.dev/contact.html

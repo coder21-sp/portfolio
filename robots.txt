@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://subhampanigrahi.work.gd/sitemap.xml
+Sitemap: https://subhampanigrahi.is-a.dev/sitemap.xml
