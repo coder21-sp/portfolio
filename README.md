@@ -20,7 +20,7 @@ Browser checks covered all three pages at 320, 390, 720, 768, 1024 and 1440 pixe
 
 ## Visual identity
 
-A text-only name anchors the navigation. Instrument Sans is hosted locally with its SIL Open Font License in `assets/fonts/OFL.txt`. The homepage opens with a single-column name and links to the project list and résumé.
+A text-only name anchors the navigation. Instrument Sans is hosted locally with its SIL Open Font License in `assets/fonts/OFL.txt`. The homepage opens with a single-column name and links to the project list and résumé. The toolkit scrolls continuously, pauses on hover or by button, and displays as a static list for reduced-motion users.
 
 ## Search Console and indexing
 

@@ -91,3 +91,11 @@ if (contactForm) {
     }
   });
 }
+
+const motionToggle = document.querySelector(".motion-toggle");
+const techTrack = document.querySelector(".tech-track");
+motionToggle?.addEventListener("click", () => {
+  const paused = techTrack.classList.toggle("paused");
+  motionToggle.setAttribute("aria-pressed", String(paused));
+  motionToggle.textContent = paused ? "Resume motion" : "Pause motion";
+});
