@@ -8,7 +8,7 @@ try {
   // The switch still works when storage is unavailable.
 }
 function applyTheme() {
-  const dark = preference ? preference === "dark" : systemTheme.matches;
+  const dark = preference ? preference === "dark" : true;
   root.dataset.theme = dark ? "dark" : "light";
   themeToggle.textContent = dark ? "Light mode" : "Dark mode";
 }

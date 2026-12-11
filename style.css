@@ -604,3 +604,78 @@ form button {
   .tech-group[aria-hidden="true"] { display: none; }
   .motion-toggle { display: none; }
 }
+
+
+/* Dark, orange-accented presentation inspired by the supplied reference. */
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0d;
+  --panel: #141416;
+  --field: #171719;
+  --ink: #f5f5f5;
+  --secondary: #b4b4b8;
+  --rule: #2b2b30;
+  --accent: #ff882e;
+  --button: #ff882e;
+  --button-ink: #15100d;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #f7f7f5;
+  --panel: #ededeb;
+  --field: #ffffff;
+  --ink: #171719;
+  --secondary: #52525a;
+  --rule: #d7d7d3;
+  --accent: #a64700;
+  --button: #db670b;
+  --button-ink: #ffffff;
+}
+.masthead { background: var(--page); }
+.nav-bar { min-height: 4.3rem; }
+.wordmark { font-size: 1.3rem; letter-spacing: -.065em; }
+.wordmark span { color: var(--accent); }
+.hero {
+  min-height: min(44rem, calc(100svh - 4.3rem));
+  display: flex;
+  align-items: center;
+  background: radial-gradient(ellipse at 87% 20%, #32180c 0, #0b0b0d 53%);
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+.hero h1 {
+  font-size: clamp(4.2rem, 9vw, 9rem);
+  letter-spacing: -.065em;
+  line-height: .91;
+  max-width: 13ch;
+  margin: 1rem 0 1.5rem;
+}
+.hero h1 span { color: #ff882e; }
+.hero-kicker {
+  color: #ffc3a2;
+  text-transform: uppercase;
+  font-size: .76rem;
+  font-weight: 650;
+  letter-spacing: .13em;
+}
+.hero-intro {
+  max-width: 46ch;
+  color: #d1c9c4;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+.hero .actions { margin-top: 2.2rem; }
+.hero .button { background: #ff882e; color: #18100a; box-shadow: 0 8px 24px #ff7a2240; }
+.hero .button:hover { background: #ff9a4d; box-shadow: 0 12px 32px #ff7a2250; }
+.hero .text-link { color: #f7f7f7; }
+.hero .text-link:hover { color: #ffb17b; }
+.section { padding-block: clamp(4rem, 7vw, 6.5rem); }
+.section-index { color: var(--accent); font-size: .74rem; letter-spacing: .12em; margin-bottom: .7rem; font-weight: 650; }
+.project { padding-block: 2.1rem; }
+.project h3 { max-width: 17ch; }
+.project .text-link { color: var(--ink); }
+.tech-group li { border-radius: .3rem; }
+@media (max-width: 45rem) {
+  .hero { min-height: 38rem; }
+  .hero h1 { font-size: clamp(3.8rem, 12vw, 6rem); }
+}
