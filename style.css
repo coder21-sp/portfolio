@@ -221,7 +221,6 @@ nav a[aria-current="page"] {
 .controls button:hover {
   border-color: var(--accent);
 }
-.hero,
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
@@ -229,8 +228,7 @@ nav a[aria-current="page"] {
   align-items: center;
   padding-block: clamp(3rem, 6.2vw, 6rem);
 }
-.meta,
-.register-meta {
+.meta {
   font-size: var(--meta);
   font-weight: 650;
   letter-spacing: 0.09em;
@@ -242,7 +240,6 @@ nav a[aria-current="page"] {
 h1 span {
   color: var(--accent);
 }
-.intro h1,
 .contact-layout h1,
 .confirmation h1 {
   margin-block: 1.1rem 1.4rem;
@@ -288,8 +285,7 @@ h1 span {
   opacity: 0.65;
   cursor: wait;
 }
-.text-link,
-.register a {
+.text-link {
   display: inline-block;
   font-size: 0.91rem;
   font-weight: 620;
@@ -297,94 +293,11 @@ h1 span {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.32em;
 }
-.text-link:hover,
-.register a:hover {
+.text-link:hover {
   text-decoration-thickness: 2px;
 }
 .text-link:hover {
   color: var(--accent);
-}
-.register {
-  padding: clamp(1.3rem, 3vw, 2.7rem);
-  border-radius: 0.9rem;
-  background:
-    radial-gradient(ellipse at 110% -30%, #514575, transparent 66%), #26223a;
-  color: #f7f3ff;
-}
-.register-meta {
-  display: block;
-  margin-bottom: 0.65rem;
-  color: #c4b9ec;
-}
-.register figcaption {
-  font-size: clamp(1.65rem, 2.5vw, 2.3rem);
-  line-height: 1.1;
-  letter-spacing: -0.045em;
-  font-weight: 560;
-  margin: 0 0 0.3rem;
-}
-.register-note,
-.register-result {
-  color: #ded8ed;
-  font-size: 0.9rem;
-}
-.register table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-block: 1.5rem 1rem;
-  font-size: 0.9rem;
-}
-.register tr {
-  border-bottom: 1px solid #51495f;
-}
-.register th,
-.register td {
-  padding: 0.58rem 0;
-  text-align: left;
-  font-weight: 520;
-}
-.register thead th {
-  font-size: var(--meta);
-  color: #ccc4dc;
-}
-.register td {
-  width: 48%;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.register td span {
-  display: inline-block;
-  width: 3.2em;
-}
-.register meter {
-  appearance: none;
-  width: calc(100% - 3.45em);
-  height: 0.45rem;
-  border: none;
-  border-radius: 1rem;
-  background: #51495f;
-  vertical-align: middle;
-}
-.register meter::-webkit-meter-bar {
-  background: #51495f;
-  height: 0.45rem;
-  border: none;
-  border-radius: 1rem;
-}
-.register meter::-webkit-meter-optimum-value {
-  background: #beb0ff;
-  border-radius: 1rem;
-}
-.register meter::-moz-meter-bar {
-  background: #beb0ff;
-  border-radius: 1rem;
-}
-.register a {
-  margin-top: 0.85rem;
-  color: white;
-}
-.register a:focus-visible {
-  outline-color: #ded5ff;
 }
 .section {
   padding-block: var(--section-space);
@@ -550,7 +463,6 @@ form button {
   padding-block: clamp(4rem, 10vw, 9rem);
 }
 @media (max-width: 52rem) {
-  .hero,
   .contact-layout {
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
@@ -577,17 +489,10 @@ form button {
     padding-inline: 0.65rem;
     min-height: 44px;
   }
-  .hero,
   .project,
   .split,
   .contact-layout {
     grid-template-columns: 1fr;
-  }
-  .hero {
-    gap: 2.1rem;
-  }
-  .register {
-    max-width: 33rem;
   }
   .project {
     gap: 0.65rem;
@@ -631,3 +536,21 @@ form button {
     transform: none;
   }
 }
+
+.hero {
+  background: #111525;
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  color: #fff;
+}
+.hero h1 {
+  font-size: clamp(3.8rem, 7.3vw, 7rem);
+  line-height: .96;
+  letter-spacing: -.06em;
+}
+.hero .button {
+  color: #fff;
+  background: #394fcf;
+}
+.hero .button:hover { box-shadow: 0 3px 0 #8191ea; }
+.hero a:focus-visible { outline-color: #adbbff; }
+.hero .text-link:hover { color: #c3cdff; }
