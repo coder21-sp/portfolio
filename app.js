@@ -1,60 +1,52 @@
+const root = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
 const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
-let savedTheme;
+let preference;
 try {
-  savedTheme = localStorage.getItem("theme");
+  preference = localStorage.getItem("theme");
 } catch {
-  /* Storage is optional. */
+  // The switch still works when storage is unavailable.
 }
-function applyTheme(theme) {
-  const dark = theme === "dark";
-  document.body.classList.toggle("dark-theme", dark);
-  document.body.classList.toggle("light-theme", !dark);
-  if (themeToggle) {
-    themeToggle.setAttribute(
-      "aria-label",
-      `Switch to ${dark ? "light" : "dark"} mode`,
-    );
-    themeToggle.setAttribute("aria-pressed", String(dark));
-  }
+function applyTheme() {
+  const dark = preference ? preference === "dark" : systemTheme.matches;
+  root.dataset.theme = dark ? "dark" : "light";
+  themeToggle.textContent = dark ? "Light mode" : "Dark mode";
 }
-applyTheme(savedTheme || (systemTheme.matches ? "dark" : "light"));
-themeToggle?.addEventListener("click", () => {
-  savedTheme = document.body.classList.contains("dark-theme")
-    ? "light"
-    : "dark";
-  applyTheme(savedTheme);
+applyTheme();
+themeToggle.hidden = false;
+themeToggle.addEventListener("click", () => {
+  preference = root.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme();
   try {
-    localStorage.setItem("theme", savedTheme);
+    localStorage.setItem("theme", preference);
   } catch {
-    /* Keep the current theme in memory. */
+    // Use the in-memory preference.
   }
 });
-systemTheme.addEventListener("change", (event) => {
-  if (!savedTheme) applyTheme(event.matches ? "dark" : "light");
-});
-const menuToggle = document.getElementById("menuToggle");
+systemTheme.addEventListener("change", applyTheme);
+
+const menu = document.getElementById("menuToggle");
 const navigation = document.getElementById("navigation");
-function closeMenu() {
-  navigation?.classList.remove("open");
-  menuToggle?.setAttribute("aria-expanded", "false");
+const mobile = window.matchMedia("(max-width: 45rem)");
+function setMenu(open) {
+  navigation.hidden = mobile.matches && !open;
+  menu.hidden = !mobile.matches;
+  menu.setAttribute("aria-expanded", String(open));
+  menu.textContent = open ? "Close" : "Menu";
 }
-menuToggle?.addEventListener("click", () => {
-  const expanded = navigation?.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(Boolean(expanded)));
-});
-navigation?.addEventListener("click", (event) => {
-  if (event.target.closest("a")) closeMenu();
+setMenu(false);
+mobile.addEventListener("change", () => setMenu(false));
+menu.addEventListener("click", () => setMenu(navigation.hidden));
+navigation.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenu(false);
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    closeMenu();
-    if (document.activeElement?.closest("#navigation")) menuToggle?.focus();
+  if (event.key === "Escape" && mobile.matches && !navigation.hidden) {
+    setMenu(false);
+    menu.focus();
   }
 });
-const year = document.getElementById("year");
-if (year) year.textContent = new Date().getFullYear();
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+document.getElementById("year").textContent = new Date().getFullYear();
 
 const contactForm = document.getElementById("contactForm");
 if (contactForm) {
@@ -97,32 +89,5 @@ if (contactForm) {
       submitButton.disabled = false;
       contactForm.removeAttribute("aria-busy");
     }
-  });
-}
-
-const toolkitStage = document.querySelector(".toolkit-stage");
-const toolkitMotion = document.getElementById("toolkitMotion");
-if (toolkitStage && toolkitMotion) {
-  // Two identical groups make the animation's halfway point a seamless loop.
-  toolkitStage.querySelectorAll(".tech-track").forEach((track) => {
-    const copy = track.querySelector(".tech-group").cloneNode(true);
-    copy.setAttribute("aria-hidden", "true");
-    copy.setAttribute("inert", "");
-    track.append(copy);
-  });
-  toolkitStage.classList.add("is-animated");
-  toolkitMotion.hidden = reducedMotion.matches;
-  reducedMotion.addEventListener("change", (event) => {
-    toolkitMotion.hidden = event.matches;
-  });
-  toolkitMotion.addEventListener("click", () => {
-    const paused = toolkitStage.classList.toggle("is-paused");
-    toolkitMotion.setAttribute("aria-pressed", String(paused));
-    toolkitMotion.querySelector("span").textContent = paused
-      ? "Resume motion"
-      : "Pause motion";
-    toolkitMotion
-      .querySelector("path")
-      .setAttribute("d", paused ? "m8 5 11 7-11 7Z" : "M9 5v14M15 5v14");
   });
 }

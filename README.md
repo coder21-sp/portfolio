@@ -6,7 +6,7 @@ Static, CV-based portfolio with home, contact, and thank-you pages. No build or 
 
 Run `python3 -m http.server 5501` from this directory. Run `node --check app.js` for JavaScript syntax validation.
 
-The site includes local SVG technology icons and a downloadable résumé. Theme preferences are saved when browser storage is available, and animations honor reduced-motion preferences.
+The site includes a downloadable résumé, a self-hosted typeface, light and dark themes, and responsive navigation. It remains readable with JavaScript disabled.
 
 ## Hosting
 
@@ -16,11 +16,11 @@ Verify the recipient email and form activation in the Formspree dashboard, and t
 
 ## Validation
 
-Browser smoke checks cover all three pages at 360, 390, 768, and 1440 pixels in light and dark mode; theme persistence, mobile navigation, local image loading, required form fields, reduced motion, page errors, and horizontal overflow. Form delivery requires a configured hosting service and was not tested locally.
+Browser checks covered all three pages at 320, 390, 720, 768, 1024 and 1440 pixels in light and dark modes. Checks included theme persistence, keyboard and mobile navigation, horizontal overflow, résumé access and required form fields. Simulated Formspree responses exercised a failed submission, retry and successful redirect. Live email delivery was not tested.
 
 ## Visual identity
 
-The custom SP monogram appears in the navigation, favicon and homepage artwork. The introduction uses a midnight background and cobalt accents. System fonts and a local SVG keep it self-contained.
+A text-only name anchors the navigation. Instrument Sans is hosted locally with its SIL Open Font License in `assets/fonts/OFL.txt`. The featured register uses the attendance project’s fictional four-session demo batch.
 
 ## Search Console and indexing
 
